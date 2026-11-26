@@ -24,7 +24,7 @@ void TagsLevelCell::adjustPositions() {
 void TagsLevelCell::loadCustomLevelCell() {
     LevelCell::loadCustomLevelCell();
 
-    if (auto creatorName = m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")) m_fields->creatorNameY = creatorName->getPositionY();
+    if (auto creatorName = m_mainMenu->getChildByID("creator-name")) m_fields->creatorNameY = creatorName->getPositionY();
 
     if (TagsManager::sharedState()->tags.size() == 0 || !m_level || !m_level->m_levelID) return;
 
@@ -59,6 +59,7 @@ CCMenu* TagsLevelCell::createTagContainer(bool extended) {
     auto tagMenu = CCMenu::create();
     tagMenu->setContentSize({220, 12});
     tagMenu->setPosition({m_compactView ? 46.0f : 53.0f, m_compactView ? 21.0f : 31.0f});
+    if (!m_compactNoIndex) tagMenu->setPosition({66.0f, 21.0f});
     tagMenu->setAnchorPoint({0,1});
     tagMenu->setID("level-tags");
         
@@ -130,23 +131,23 @@ void TagsLevelCell::updateTags(bool extended) {
         if ((m_compactView && tagMenu->getContentHeight() > 36) || (!m_compactView && tagMenu->getContentHeight() > 70)) {
             tagMenu->setPositionY(m_compactView ? 48 : 85);
             m_mainLayer->getChildByID("level-name")->setVisible(false);
-            m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")->setVisible(false);
+            if (auto creatorName = m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")) creatorName->setVisible(false);
             for (const auto& id : iconIds) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(false);
         } else if (tagMenu->getContentHeight() > 50) {
             tagMenu->setPositionY(m_compactView ? 48 : 62);
             if (m_compactView) tagMenu->setScale(0.7);
             m_mainLayer->getChildByID("level-name")->setVisible(!m_compactView);
-            m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")->setVisible(false);
+            if (auto creatorName = m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")) creatorName->setVisible(false);
             for (const auto& id : iconIds) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(false);
         } else if (tagMenu->getContentHeight() > 28) {
             tagMenu->setPositionY(m_compactView ? 32 : 45);
             for (const auto& id : {"coin-icon-1", "coin-icon-2", "coin-icon-3", "song-name"}) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(false);
             for (const auto& id : {"copy-indicator", "high-object-indicator", "level-name"}) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(true);
-            m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")->setVisible(true);
+            if (auto creatorName = m_mainMenu->getChildByID("creator-name")) creatorName->setVisible(true);
         } else {
             for (const auto& id : iconIds) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(true);
             if (auto name = m_mainLayer->getChildByID("level-name")) name->setVisible(true);
-            m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")->setVisible(true);
+            if (auto creatorName = m_mainMenu->getChildByID("creator-name")) creatorName->setVisible(true);
         }
 
         tagMenu->updateLayout();

@@ -18,7 +18,7 @@ bool TagsSelect::init(TagsSearch* search) {
     closeLabel->setPosition({closeSpr->getContentWidth() / 2, closeSpr->getContentHeight() / 2 + 2});
     closeSpr->addChild(closeLabel);
 
-    m_closeBtn->setSprite(closeSpr);
+    m_closeBtn->setDisplayNode(closeSpr);
     m_closeBtn->setPosition({m_mainLayer->getContentWidth() / 2, 23});
 
     m_mainLayer->addChild(TagsManager::sharedState()->addBgAnim(m_size));
@@ -30,7 +30,12 @@ bool TagsSelect::init(TagsSearch* search) {
         m_mainLayer->addChild(corner);
     }
 
-    auto infoBtn = CCMenuItemSpriteExtra::create(CCSprite::createWithSpriteFrameName("GJ_infoIcon_001.png"), this, menu_selector(TagsSelect::info));
+    auto infoBtn = Button::createWithNode(CCSprite::createWithSpriteFrameName("GJ_infoIcon_001.png"),
+        [this](Button* sender){ 
+            tagInfoSelected = !tagInfoSelected;
+            sender->setColor(tagInfoSelected ? ccColor3B(255, 255, 255) : ccColor3B(80, 80, 80));
+        }
+    );
     infoBtn->setPosition({25,25});
     infoBtn->setColor({ 80, 80, 80 });
     infoBtn->setID("info");
@@ -88,14 +93,14 @@ bool TagsSelect::init(TagsSearch* search) {
     categoryMenu->addChild(categoryGameplay);
 
     searchInput = TextInput::create(80.f, "search tag");
-    searchInput->setDelegate(this);
+    searchInput->setCallback([this](const std::string& query){ textChanged(query); });
     searchInput->hideBG();
     categoryMenu->addChild(searchInput);
 
     categoryMenu->updateLayout();
 
     searchInput->setScale(0.7f);
-    searchInput->setWidth(110.f);
+    searchInput->setContentWidth(110.f);
 
     auto line = CCSprite::createWithSpriteFrameName("edit_vLine_001.png");
     line->setRotation(90.f);
@@ -231,14 +236,7 @@ void TagsSelect::onTag(CCObject* sender) {
     m_mainLayer->getChildByID("tags-menu")->updateLayout();
 }
 
-void TagsSelect::info(CCObject* sender) {
-    auto infoBtn = static_cast<CCMenuItemSpriteExtra*>(sender);
-    tagInfoSelected = !tagInfoSelected;
-    infoBtn->setColor(tagInfoSelected ? ccColor3B(255, 255, 255) : ccColor3B(80, 80, 80));
-}
-
-void TagsSelect::textChanged(CCTextInputNode* input) {
-    std::string query = input->getString();
+void TagsSelect::textChanged(std::string query) {
     std::transform(query.begin(), query.end(), query.begin(), ::tolower);
 
     for (CCMenu* menu : {menuStyle, menuTheme, menuMeta, menuGameplay}) {

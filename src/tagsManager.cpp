@@ -32,7 +32,7 @@ matjson::Value TagsManager::sortTags(matjson::Value tags) {
 
 CCSprite* TagsManager::getTagSprite(std::string tag) {
     auto tagIcon = CCSprite::createWithSpriteFrameName(fmt::format("{}"_spr, tag + ".png").c_str());
-    if (!tagIcon || tagIcon->getUserObject("geode.texture-loader/fallback")) tagIcon = CCSprite::create("404.png"_spr);
+    if (!tagIcon || tagIcon->isUsingFallback()) tagIcon = CCSprite::create("404.png"_spr);
     tagIcon->setPosition({50, 58});
     tagIcon->setScale(0.5);
 

@@ -9,7 +9,7 @@ class TagsSearch;
 
 using namespace geode::prelude;
 
-class TagsSelect : public Popup, public TextInputDelegate {
+class TagsSelect : public Popup {
 protected:
     TagsSearch* m_search;
     std::vector<std::string> tagMenu;
@@ -25,7 +25,7 @@ protected:
     void category(CCObject* sender);
     void onTag(CCObject* sender);
     void info(CCObject* sender);
-    virtual void textChanged(CCTextInputNode* input) override;
+    void textChanged(std::string query);
     virtual void onClose(cocos2d::CCObject*) override;
 public:
     static TagsSelect* create(TagsSearch* search);

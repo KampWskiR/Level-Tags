@@ -24,6 +24,7 @@ class $modify(TagsMenuLayer, MenuLayer) {
 };
 
 class $modify(TagsLevelSearchLayer, LevelSearchLayer) {
+    struct Fields {async::TaskHolder<geode::utils::web::WebResponse> m_listener;};
     $override
     bool init(int p0) {
         if (!LevelSearchLayer::init(p0)) return false;

@@ -18,7 +18,7 @@ bool TagDesc::init(std::string tag) {
     closeLabel->setPosition({closeSpr->getContentWidth() / 2, closeSpr->getContentHeight() / 2 + 1});
     closeSpr->addChild(closeLabel);
 
-    m_closeBtn->setSprite(closeSpr);
+    m_closeBtn->setDisplayNode(closeSpr);
     m_closeBtn->setPosition({m_mainLayer->getContentWidth() / 2, 20.f});
 
     m_mainLayer->addChild(TagsManager::addBgAnim(m_size));

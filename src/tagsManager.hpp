@@ -3,6 +3,7 @@
 #include <Geode/Geode.hpp>
 
 #include "layers/tagDesc.hpp"
+#include "layers/tagsSearch.hpp"
 
 using namespace geode::prelude;
 

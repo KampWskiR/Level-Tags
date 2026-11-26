@@ -47,7 +47,7 @@ class $modify(TagsPauseLayer, PauseLayer) {
         tagMenu->setLayout(RowLayout::create()->setAutoScale(false)->setGap(2)->setAxisAlignment(AxisAlignment::Center));
         tagMenu->setPosition({winSize.width / 2, winSize.height - 8});
         tagMenu->setID("level-tags");
-        this->addChild(tagMenu);
+        m_mainLayer->addChild(tagMenu);
 
         if (!m_fields->tags.isNull() && m_fields->tags.isArray()) {
             auto tagCount = m_fields->tags.size();

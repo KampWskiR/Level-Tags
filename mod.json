@@ -1,10 +1,10 @@
 {
-	"geode": "5.8.2",
+	"geode": "6.0.0",
 	"gd": {
-		"win": "2.2081",
-		"mac": "2.2081",
-		"android": "2.2081",
-		"ios": "2.2081"
+		"win": "2.2091",
+		"mac": "2.2091",
+		"android": "2.2091",
+		"ios": "2.2091"
 	},
 	"version": "v0.4.2-alpha",
 	"id": "kampwski.level_tags",
@@ -12,10 +12,7 @@
 	"developer": "KampWski",
 	"description": "A mod that adds tags to levels.",
 	"dependencies": {
-		"geode.node-ids": {
-			"version": ">=v1.17.0",
-			"importance": "required"
-		}
+		"geode.node-ids": ">=v1.17.0"
 	},
 	"tags": [
 		"interface",

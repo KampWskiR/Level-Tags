@@ -4,15 +4,15 @@ using namespace geode::prelude;
 
 #include <Geode/Geode.hpp>
 #include <Geode/utils/web.hpp>
-#include "Geode/ui/GeodeUI.hpp"
-#include <random>
-
 #include "tagsSelect.hpp"
 #include "../tagsManager.hpp"
-//#include "../levelManagerDelegate.hpp"
+
 #include "credits.hpp"
 #include "uiSquare.hpp"
 #include "kofiPopup.hpp"
+#include <random>
+
+class SearchFilters;
 
 class TagsSearch : public cocos2d::CCLayer {
 public:
@@ -20,7 +20,6 @@ public:
     CCMenu* includeMenu;
     CCMenu* excludeMenu;
     CCMenuItemSpriteExtra* searchBtn;
-    matjson::Value filters;
     std::vector<std::string> includeTags;
     std::vector<std::string> excludeTags;
     bool includeSelected = true;
@@ -28,18 +27,20 @@ public:
     int fetchCount = 0;
     CCLabelBMFont* sortResultLabel;
     CCLabelBMFont* versionResultLabel;
-    int sort = 0; // 0: Recent, 1: Oldest, 2: Random
-    int version = 0; // 0: Any, 1: 2.2, 2: 2.1, 3: 2.0, 4: 1.9, 5: 1.8, 6: 1.7, 7: 1.6, 8: 1.5, 9: 1.4, 10: 1.3, 11: 1.2, 12: 1.1, 13: 1.0
+    SearchFilters* searchFilters;
+    int sort = 0;
+    int version = 0;
 
-
-    virtual bool init();
+    virtual bool init() override;
     void sortChange(CCObject* sender);
     void versionChange(CCObject* sender);
-    // void createInclude(CCPoint pos);
-    // void createExclude(CCPoint pos);
-    // void createSort(CCPoint pos);
-    // void createVersion(CCPoint pos);
-    // void createDifficulty(CCPoint pos);
+    void createInclude(CCPoint pos);
+    void createExclude(CCPoint pos);
+    void createGametype(CCPoint pos);
+    void createSort(CCPoint pos);
+    void createVersion(CCPoint pos);
+    void createDifficulty(CCPoint pos);
+    void createRating(CCPoint pos);
     void credits(CCObject*);
     void settings(CCObject*);
     void kofi(CCObject*);

@@ -36,7 +36,7 @@ bool MoreTags::init(matjson::Value tags) {
         closeLabel->setPosition({closeSpr->getContentWidth() / 2, closeSpr->getContentHeight() / 2 + 2});
         closeSpr->addChild(closeLabel);
 
-        m_closeBtn->setSprite(closeSpr);
+        m_closeBtn->setDisplayNode(closeSpr);
         m_closeBtn->setPosition({m_mainLayer->getContentWidth() / 2, 20});
     }
 
