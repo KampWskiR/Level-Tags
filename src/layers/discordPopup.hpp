@@ -11,7 +11,6 @@ using namespace geode::prelude;
 class DiscordPopup : public Popup {
 protected:
     bool init();
-    void join(CCObject*);
 public:
     static DiscordPopup* create();
 };

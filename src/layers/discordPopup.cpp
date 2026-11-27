@@ -47,7 +47,12 @@ bool DiscordPopup::init() {
     joinLabel->setPosition({joinSpr->getContentWidth() / 2, joinSpr->getContentHeight() / 2 + 1});
     joinSpr->addChild(joinLabel);
 
-    auto joinBtn = CCMenuItemSpriteExtra::create(joinSpr, this, menu_selector(DiscordPopup::join));
+    auto joinBtn = Button::createWithNode(joinSpr,
+        [this](Button* sender){ 
+            web::openLinkInBrowser("https://discord.gg/6GXYHf9WTB");
+            onClose(this);
+        }
+    );
     joinBtn->setPosition({m_mainLayer->getContentWidth() / 2 + 35.f, 20.f});
     m_closeBtn->getParent()->addChild(joinBtn);
 
@@ -58,11 +63,6 @@ bool DiscordPopup::init() {
     joinSpr->runAction(btnRepeat);
 
     return true;
-}
-
-void DiscordPopup::join(CCObject*) {
-    web::openLinkInBrowser("https://discord.gg/6GXYHf9WTB");
-    onClose(this);
 }
 
 DiscordPopup* DiscordPopup::create() {

@@ -67,12 +67,20 @@ bool CreditsPopup::init() {
             auto arrowSprRight = CCSprite::createWithSpriteFrameName("GJ_arrow_03_001.png");
             arrowSprRight->setFlipX(true);
 
-            auto pageArrowRight = CCMenuItemSpriteExtra::create(arrowSprRight, this, menu_selector(CreditsPopup::switchPage));
+                auto pageArrowRight = Button::createWithNode(arrowSprRight,
+                    [this](Button* sender){ 
+                        switchPage(sender);
+                    }
+                );
             pageArrowRight->setPosition(360.f, m_mainLayer->getContentHeight() / 2);
             pageArrowRight->setTag(1);
             m_closeBtn->getParent()->addChild(pageArrowRight);
 
-            auto pageArrowLeft = CCMenuItemSpriteExtra::create(CCSprite::createWithSpriteFrameName("GJ_arrow_03_001.png"), this, menu_selector(CreditsPopup::switchPage));
+            auto pageArrowLeft = Button::createWithNode(CCSprite::createWithSpriteFrameName("GJ_arrow_03_001.png"),
+                [this](Button* sender){ 
+                    switchPage(sender);
+                }
+            );
             pageArrowLeft->setPosition(-20.f, m_mainLayer->getContentHeight() / 2);
             pageArrowLeft->setTag(-1);
             m_closeBtn->getParent()->addChild(pageArrowLeft);

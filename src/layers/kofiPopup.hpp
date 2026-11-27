@@ -11,7 +11,6 @@ using namespace geode::prelude;
 class KofiPopup : public Popup {
 protected:
     bool init();
-    void open(CCObject*);
 public:
     static KofiPopup* create();
 };

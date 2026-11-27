@@ -58,7 +58,12 @@ bool KofiPopup::init() {
     openLabel->setPosition({openSpr->getContentWidth() / 2, openSpr->getContentHeight() / 2 + 1});
     openSpr->addChild(openLabel);
 
-    auto joinBtn = CCMenuItemSpriteExtra::create(openSpr, this, menu_selector(KofiPopup::open));
+    auto joinBtn = Button::createWithNode(openSpr,
+        [this](Button* sender){ 
+            web::openLinkInBrowser("https://ko-fi.com/leveltags");
+            onClose(this);
+        }
+    );
     joinBtn->setPosition({m_mainLayer->getContentWidth() / 2 + 40.f, 20.f});
     m_closeBtn->getParent()->addChild(joinBtn);
 
@@ -69,11 +74,6 @@ bool KofiPopup::init() {
     openSpr->runAction(btnRepeat);
 
     return true;
-}
-
-void KofiPopup::open(CCObject*) {
-    web::openLinkInBrowser("https://ko-fi.com/leveltags");
-    onClose(this);
 }
 
 KofiPopup* KofiPopup::create() {
