@@ -68,7 +68,6 @@ CCMenu* TagsLevelCell::createTagContainer(bool extended) {
     } else {
         tagMenu->setLayout(RowLayout::create()->setAutoScale(false)->setGap(m_compactView ? 1 : 3)->setAxisAlignment(AxisAlignment::Start));
     }
-    if (m_mainLayer->getChildByID("level-place") && m_mainLayer->getChildByID("level-place")->isVisible()) tagMenu->setPositionX(66);
 
     return tagMenu;
 };
