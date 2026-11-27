@@ -17,7 +17,7 @@ void TagsLevelCell::adjustPositions() {
     adjustY({"song-name"}, m_compactView ? 28 : 40);
     adjustY({"length-icon", "length-label", "downloads-icon", "downloads-label", "likes-icon", "likes-label", "orbs-icon", "orbs-label"}, m_compactView ? 6 : 10);
     if (m_compactView) adjustY({"coin-icon-1", "coin-icon-2", "coin-icon-3"}, 26.5);
-    if (auto creatorName = m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name"))
+    if (auto creatorName = m_mainMenu->getChildByID("creator-name"))
         creatorName->setPositionY(m_fields->creatorNameY + (m_compactView ? 0 : 4));
 };
 
@@ -131,13 +131,13 @@ void TagsLevelCell::updateTags(bool extended) {
         if ((m_compactView && tagMenu->getContentHeight() > 36) || (!m_compactView && tagMenu->getContentHeight() > 70)) {
             tagMenu->setPositionY(m_compactView ? 48 : 85);
             m_mainLayer->getChildByID("level-name")->setVisible(false);
-            if (auto creatorName = m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")) creatorName->setVisible(false);
+            if (auto creatorName = m_mainMenu->getChildByID("creator-name")) creatorName->setVisible(false);
             for (const auto& id : iconIds) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(false);
         } else if (tagMenu->getContentHeight() > 50) {
             tagMenu->setPositionY(m_compactView ? 48 : 62);
             if (m_compactView) tagMenu->setScale(0.7);
             m_mainLayer->getChildByID("level-name")->setVisible(!m_compactView);
-            if (auto creatorName = m_mainLayer->getChildByID("main-menu")->getChildByID("creator-name")) creatorName->setVisible(false);
+            if (auto creatorName = m_mainMenu->getChildByID("creator-name")) creatorName->setVisible(false);
             for (const auto& id : iconIds) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(false);
         } else if (tagMenu->getContentHeight() > 28) {
             tagMenu->setPositionY(m_compactView ? 32 : 45);
@@ -145,6 +145,7 @@ void TagsLevelCell::updateTags(bool extended) {
             for (const auto& id : {"copy-indicator", "high-object-indicator", "level-name"}) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(true);
             if (auto creatorName = m_mainMenu->getChildByID("creator-name")) creatorName->setVisible(true);
         } else {
+            tagMenu->setPositionY(m_compactView ? 21 : 31);
             for (const auto& id : iconIds) if (auto icon = m_mainLayer->getChildByID(id)) icon->setVisible(true);
             if (auto name = m_mainLayer->getChildByID("level-name")) name->setVisible(true);
             if (auto creatorName = m_mainMenu->getChildByID("creator-name")) creatorName->setVisible(true);

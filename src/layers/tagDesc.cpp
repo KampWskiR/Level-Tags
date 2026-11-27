@@ -39,7 +39,7 @@ bool TagDesc::init(std::string tag) {
     m_mainLayer->addChild(tagLabel);
 
     auto tagIcon = CCSprite::createWithSpriteFrameName(fmt::format("{}"_spr, tag + ".png").c_str());
-    if (!tagIcon || tagIcon->getUserObject("geode.texture-loader/fallback")) tagIcon = CCSprite::create("404.png"_spr);
+    if (!tagIcon || tagIcon->isUsingFallback()) tagIcon = CCSprite::create("404.png"_spr);
     tagIcon->setColor(color);
     tagIcon->setPosition({60, 78});
     if (tagIcon) tagIcon->setScale(0.5);
