@@ -59,7 +59,7 @@ CCMenu* TagsLevelCell::createTagContainer(bool extended) {
     auto tagMenu = CCMenu::create();
     tagMenu->setContentSize({220, 12});
     tagMenu->setPosition({m_compactView ? 46.0f : 53.0f, m_compactView ? 21.0f : 31.0f});
-    if (!m_compactNoIndex) tagMenu->setPosition({66.0f, 21.0f});
+    if (m_mainLayer->getChildByID("level-index") && m_mainLayer->getChildByID("level-index")->isVisible()) tagMenu->setPosition({66.0f, 21.0f});
     tagMenu->setAnchorPoint({0,1});
     tagMenu->setID("level-tags");
         
