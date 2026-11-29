@@ -1,3 +1,7 @@
+# v0.4.3-alpha
+- geode v6 support
+- Fixed tags being in wrong place on some devices
+
 # v0.4.2-alpha
 - Removed Happy Textures from dependencies.
 - Fixed List refresh crash.
